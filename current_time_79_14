@@ -1,0 +1,23 @@
+#include <stdio.h>
+#include <time.h>
+
+int main(void) {
+    FILE *log_file = fopen("/tmp/current_time_79_14.log", "a");
+    if (!log_file) {
+        perror("Не вдалося відкрити лог-файл");
+        return 1;
+    }
+
+    time_t now = time(NULL);
+    struct tm *t = localtime(&now);
+    char buffer[64];
+
+    if (t != NULL && strftime(buffer, sizeof(buffer), "%Y-%m-%d %H:%M:%S", t) > 0) {
+        fprintf(log_file, "[%s] Утиліта current_time_79_14 виконана успішно\n", buffer);
+    } else {
+        fprintf(log_file, "Помилка отримання часу\n");
+    }
+
+    fclose(log_file);
+    return 0;
+}
